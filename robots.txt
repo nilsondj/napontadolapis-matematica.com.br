@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://napontadolapis-matematica.com.br/sitemap.xml
