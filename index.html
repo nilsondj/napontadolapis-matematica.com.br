@@ -3,23 +3,408 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Na Ponta do Lápis – Matemática Prática</title>
-<meta name="description" content="Matemática para adultos, do começo e sem pressa. O site está em construção.">
+<title>Na Ponta do Lápis · Matemática Prática para adultos</title>
+<meta name="description" content="Aulas curtas e gratuitas de matemática para adultos: dos números às quatro operações, à vírgula, às frações e à equação, e depois a matemática do dia a dia. Uma aula nova por dia no YouTube.">
+<link rel="canonical" href="https://napontadolapis-matematica.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Na Ponta do Lápis · Matemática Prática">
+<meta property="og:description" content="Matemática para adultos, do zero, com calma e de graça. Uma aula curta por dia no YouTube.">
+<meta property="og:url" content="https://napontadolapis-matematica.com.br/">
+<meta property="og:image" content="https://napontadolapis-matematica.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f2747;color:#fff;font-family:Georgia,serif;line-height:1.5}
-main{max-width:36rem;padding:2rem}
-h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.1;margin:0;color:#f5c542}
-.sub{font-size:1.3rem;margin:.5rem 0 2rem}
-p{font-size:1.15rem}
-.breve{display:inline-block;border-bottom:3px solid #f5c542;font-size:1.5rem;margin-top:1rem}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-var.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --paper:#fbf8ef;--paper-2:#f4efe0;--ink:#1d2b4f;--ink-soft:#4a5675;--blue:#2f6fd6;--line:#b9cdee;
+  --margin:#ef9a9a;--gold:#e0a100;--gold-soft:#fff1c2;--red:#d64545;--green:#2e9e5b;--white:#fff;
+  --radius:18px;--shadow:0 10px 30px rgba(29,43,79,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:var(--blue)}
+img,svg{max-width:100%}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+.hand{font-family:"Caveat",cursive;font-weight:700}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--white);padding:8px 12px;border-radius:8px;z-index:10}
+
+/* caderno */
+.notebook{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 0 63px,var(--margin) 63px 65px,transparent 65px),
+    repeating-linear-gradient(180deg,transparent 0 35px,var(--line) 35px 36px);
+}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:5;background:rgba(251,248,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e8e1cc}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.05rem;line-height:1.1}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand small{display:block;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+nav.menu{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:10px}
+nav.menu a:hover,nav.menu a:focus-visible{background:var(--gold-soft)}
+
+/* abertura */
+.hero{padding:72px 0 84px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-left:56px}
+.kicker{display:inline-block;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:#e5f5ea;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.05;margin:16px 0 18px;font-weight:900;letter-spacing:-.01em}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em}
+.lead{font-size:1.2rem;color:var(--ink-soft);max-width:36ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:14px;border:2px solid var(--ink);color:var(--ink);background:var(--white);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn svg{width:22px;height:22px;flex:none}
+.sheet{position:relative;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 30px 30px;transform:rotate(1.5deg)}
+.sheet .hand{font-size:2.2rem;line-height:1.15;color:var(--ink)}
+.sum{font-family:"Caveat",cursive;font-weight:700;font-size:2.7rem;line-height:1.05;margin:8px 0 0 auto;border-collapse:collapse;color:var(--ink)}
+.sum td{width:1.05em;text-align:center;padding:0}
+.sum .carry td{font-size:1.5rem;color:var(--red);line-height:1}
+.sum .last td{border-bottom:3px solid var(--ink);padding-bottom:2px}
+.sum .last td:first-child{border-bottom-color:transparent}
+.sum .res td{color:var(--green);padding-top:2px}
+.sum .ok{width:auto;padding-left:6px;border:0}
+.sheet .note{font-size:.95rem;color:var(--ink-soft);margin:14px 0 0}
+.pencil{position:absolute;right:-22px;bottom:-40px;width:150px;transform:rotate(8deg);pointer-events:none}
+
+/* seções */
+section{padding:76px 0}
+.sec-title{font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 10px;font-weight:900}
+.sec-sub{color:var(--ink-soft);max-width:60ch;margin:0 0 34px;font-size:1.08rem}
+.hand-tag{font-family:"Caveat",cursive;font-weight:700;color:var(--blue);font-size:1.6rem;display:block;margin-bottom:2px}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.card h3{margin:10px 0 6px;font-size:1.2rem;font-weight:900}
+.card p{margin:0;color:var(--ink-soft)}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:var(--ink)}
+.ico svg{width:26px;height:26px}
+.band{background:var(--white)}
+
+/* frases */
+.say{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.say div{border-radius:var(--radius);padding:22px 24px}
+.say .no{background:#fdecec}
+.say .yes{background:#e5f5ea}
+.say h3{margin:0 0 8px;font-size:1.05rem}
+.say ul{margin:0;padding-left:20px}
+.say li{margin:4px 0}
+.say .no li{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--ink-soft)}
+
+/* trilha */
+.season{margin-top:26px}
+.season-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.season-head h3{margin:0;font-size:1.35rem;font-weight:900}
+.season-head span{color:var(--ink-soft)}
+ol.lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ol.lessons li{display:flex;gap:12px;align-items:center;background:var(--white);border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(29,43,79,.06)}
+ol.lessons .n{flex:none;font-family:"Caveat",cursive;font-weight:700;font-size:1.5rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink)}
+ol.lessons .t{font-weight:700;line-height:1.3}
+.cta-line{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta-line p{margin:0;color:var(--ink-soft)}
+
+/* histórias */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.story .card{position:relative}
+.story .who{font-family:"Caveat",cursive;font-weight:700;font-size:2rem;line-height:1;color:var(--ink)}
+.story .where{font-size:.9rem;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.story ul.rules{padding-left:20px;margin:16px 0 0;color:var(--ink-soft)}
+
+/* redes */
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.social a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--white);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);transition:transform .15s}
+.social a:hover{transform:translateY(-3px)}
+.social b{display:block;font-size:1.1rem}
+.social small{color:var(--ink-soft);font-size:.9rem;word-break:break-all}
+
+footer{background:var(--ink);color:#dfe5f3;padding:40px 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer a{color:var(--gold)}
+footer .f-brand{display:flex;gap:12px;align-items:center}
+footer img{width:40px;height:40px;border-radius:50%}
+#visitas{color:var(--gold);font-weight:800}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-left:40px}
+  .sheet{max-width:420px}
+  .g3,ol.lessons,.social{grid-template-columns:1fr 1fr}
+  .story{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .notebook{background-image:linear-gradient(90deg,transparent 0 23px,var(--margin) 23px 25px,transparent 25px),repeating-linear-gradient(180deg,transparent 0 35px,var(--line) 35px 36px)}
+  .hero{padding:44px 0 64px}
+  .hero .wrap{padding-left:20px}
+  nav.menu{display:none}
+  .g3,.g2,ol.lessons,.social,.say{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .pencil{width:110px;right:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>Na Ponta do Lápis</h1>
-<p class="sub">Matemática Prática</p>
-<p>Matemática para adultos, dos números à equação de 1º grau, explicada do começo e sem pressa.</p>
-<p class="breve">Em breve, aqui.</p>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="logo.png" alt="" width="44" height="44"><span>Na Ponta do Lápis<small>Matemática Prática</small></span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#historias">Histórias da Matemática</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero notebook" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Grátis · para adultos · do zero</span>
+      <h1>Matemática do dia a dia, <span class="u">sem vergonha<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 6, 120 4, 197 10" fill="none" stroke="#e0a100" stroke-width="6" stroke-linecap="round"/></svg></span> de começar.</h1>
+      <p class="lead">Se a matemática já te fez sentir burro, este canal é para você. Aqui a gente começa do zero, com calma, passo a passo e explicando o porquê de cada coisa.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.youtube.com/@napontadolapis_oficial" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+          Assistir no YouTube</a>
+        <a class="btn" href="#aulas">Ver todas as aulas</a>
+      </div>
+    </div>
+    <div class="sheet" aria-hidden="true">
+      <div class="hand">Hoje a gente aprende o “vai um”</div>
+      <table class="sum" aria-hidden="true">
+        <tr class="carry"><td></td><td>1</td><td></td></tr>
+        <tr><td></td><td>4</td><td>7</td></tr>
+        <tr class="last"><td>+</td><td>3</td><td>5</td></tr>
+        <tr class="res"><td></td><td>8</td><td>2</td><td class="ok">✓</td></tr>
+      </table>
+      <p class="note">Uma aula curta por dia, sempre explicando o porquê.</p>
+      <svg class="pencil" viewBox="0 0 460 60" aria-hidden="true">
+        <g transform="translate(0 30)">
+          <polygon points="0,0 22,-9 22,9" fill="#2b2b2b"/>
+          <polygon points="22,-9 70,-26 70,26 22,9" fill="#e9c193"/>
+          <rect x="70" y="-26" width="300" height="52" fill="#f6b400"/>
+          <rect x="70" y="-26" width="300" height="17" fill="#ffcc33"/>
+          <rect x="70" y="9" width="300" height="17" fill="#d99a00"/>
+          <rect x="370" y="-28" width="34" height="56" fill="#9aa3ad"/>
+          <rect x="378" y="-28" width="5" height="56" fill="#7d858f"/>
+          <rect x="390" y="-28" width="5" height="56" fill="#7d858f"/>
+          <rect x="404" y="-26" width="40" height="52" rx="10" fill="#ef7f8e"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <span class="hand-tag">para quem é</span>
+    <h2 class="sec-title">Feito para quem parou de estudar cedo</h2>
+    <p class="sec-sub">Muita gente chega aqui achando que é “ruim de matemática”. Não é. Faltou alguém explicar com calma.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-4 8 4v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 19v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Quem voltou a estudar</h3>
+        <p>Alunos da EJA e quem está se preparando para o ENCCEJA.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Quem lida com dinheiro</h3>
+        <p>Troco, mercado, conta do mês, parcela e desconto, sem depender da calculadora do celular.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14 19c.4-2.4 1.6-3.8 3-3.8s2.6 1.4 3 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Pai e mãe que ajudam o filho</h3>
+        <p>Para entender a lição de casa e conseguir explicar em casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como-funciona">
+  <div class="wrap">
+    <span class="hand-tag">como funciona</span>
+    <h2 class="sec-title">Uma aula curta por dia</h2>
+    <p class="sec-sub">As aulas têm de um a dois minutos e saem no YouTube todo dia às 7h da manhã. Dá para assistir no ônibus, antes do trabalho ou na hora do café.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2-6 9-9 4 4-9 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3>Começa do zero</h3>
+        <p>Primeiro os algarismos e a unidade, a dezena e a centena. Só depois vêm as contas.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg></div>
+        <h3>Explica o porquê</h3>
+        <p>Cada passo vem com um exemplo de verdade: dinheiro, balança, pizza. O nome difícil só aparece depois, e traduzido.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Termina com um exercício</h3>
+        <p>No fim de cada aula tem uma conta para você tentar e o aviso do que vem na próxima.</p>
+      </div>
+    </div>
+    <div class="say">
+      <div class="no">
+        <h3>O que você não vai ouvir aqui</h3>
+        <ul><li>“Isso é fácil”</li><li>“Isso é básico”</li><li>“Todo mundo sabe”</li></ul>
+      </div>
+      <div class="yes">
+        <h3>O que você vai ouvir</h3>
+        <ul><li>“É normal travar aqui.”</li><li>“Com prática, fica automático.”</li><li>“Vamos fazer juntos, devagar.”</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notebook" id="aulas">
+  <div class="wrap" style="padding-left:40px">
+    <span class="hand-tag">a trilha</span>
+    <h2 class="sec-title">Dos números até a equação</h2>
+    <p class="sec-sub">As aulas seguem uma ordem, porque cada uma usa o que a anterior ensinou. Se você está começando agora, comece pelo Vídeo 0.</p>
+
+    <div class="season">
+      <div class="season-head"><h3>Temporada 1 · Do zero à equação</h3><span>Vídeo 0 e Aulas 1 a 22</span></div>
+      <ol class="lessons">
+        <li><span class="n">0</span><span class="t">Por que este canal existe</span></li>
+        <li><span class="n">1</span><span class="t">Os algarismos</span></li>
+        <li><span class="n">2</span><span class="t">Unidade, dezena e centena</span></li>
+        <li><span class="n">3</span><span class="t">Números maiores</span></li>
+        <li><span class="n">4</span><span class="t">Maior ou menor</span></li>
+        <li><span class="n">5</span><span class="t">A adição</span></li>
+        <li><span class="n">6</span><span class="t">O vai um</span></li>
+        <li><span class="n">7</span><span class="t">A subtração</span></li>
+        <li><span class="n">8</span><span class="t">O pede emprestado</span></li>
+        <li><span class="n">9</span><span class="t">O zero no caminho</span></li>
+        <li><span class="n">10</span><span class="t">A multiplicação</span></li>
+        <li><span class="n">11</span><span class="t">Multiplicar por dois algarismos</span></li>
+        <li><span class="n">12</span><span class="t">A divisão</span></li>
+        <li><span class="n">13</span><span class="t">Quando o primeiro número não cabe</span></li>
+        <li><span class="n">14</span><span class="t">A vírgula</span></li>
+        <li><span class="n">15</span><span class="t">Subtração com vírgula</span></li>
+        <li><span class="n">16</span><span class="t">Vírgula e pede emprestado</span></li>
+        <li><span class="n">17</span><span class="t">As frações</span></li>
+        <li><span class="n">18</span><span class="t">Frações do dia a dia</span></li>
+        <li><span class="n">19</span><span class="t">Somando frações</span></li>
+        <li><span class="n">20</span><span class="t">A equação</span></li>
+        <li><span class="n">21</span><span class="t">Resolvendo equações</span></li>
+        <li><span class="n">22</span><span class="t">Praticando equações</span></li>
+      </ol>
+    </div>
+
+    <div class="season">
+      <div class="season-head"><h3>Temporada 2 · Matemática do dia a dia</h3><span>Aulas 23 a 36</span></div>
+      <ol class="lessons">
+        <li><span class="n">23</span><span class="t">Confira seu troco de cabeça</span></li>
+        <li><span class="n">24</span><span class="t">O total do mercado antes do caixa</span></li>
+        <li><span class="n">25</span><span class="t">Quanto sobra no fim do mês?</span></li>
+        <li><span class="n">26</span><span class="t">Rachando a conta do churrasco</span></li>
+        <li><span class="n">27</span><span class="t">Qual é o valor da parcela?</span></li>
+        <li><span class="n">28</span><span class="t">Sobrou resto: e agora?</span></li>
+        <li><span class="n">29</span><span class="t">Horas e minutos</span></li>
+        <li><span class="n">30</span><span class="t">Porcentagem: de cada cem</span></li>
+        <li><span class="n">31</span><span class="t">Porcentagem de cabeça</span></li>
+        <li><span class="n">32</span><span class="t">Desconto e aumento</span></li>
+        <li><span class="n">33</span><span class="t">Qual embalagem compensa?</span></li>
+        <li><span class="n">34</span><span class="t">Regra de três sem decoreba</span></li>
+        <li><span class="n">35</span><span class="t">Quantas caixas de piso comprar?</span></li>
+        <li><span class="n">36</span><span class="t">À vista ou parcelado?</span></li>
+      </ol>
+    </div>
+
+    <div class="cta-line">
+      <a class="btn primary" href="https://www.youtube.com/@napontadolapis_oficial/videos" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+        Ver as aulas no canal</a>
+      <p>Uma aula nova sai todo dia. As que já saíram ficam no canal para você rever quando quiser.</p>
+    </div>
+  </div>
+</section>
+
+<section id="historias">
+  <div class="wrap story">
+    <div>
+      <span class="hand-tag">série semanal</span>
+      <h2 class="sec-title">Histórias da Matemática</h2>
+      <p class="sec-sub" style="margin-bottom:0">Toda quarta-feira, às 20h, um vídeo de 5 a 10 minutos conta a vida de uma pessoa de origem simples que aprendeu matemática, muitas vezes só com lápis e papel.</p>
+      <ul class="rules">
+        <li>Só o que está documentado, com as fontes no texto do vídeo.</li>
+        <li>O que é lenda vem separado, numa parte chamada “O que o povo conta”.</li>
+        <li>Linguagem simples, de gente para gente.</li>
+      </ul>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <span class="where">Índia · 1887–1920</span>
+        <div class="who">Ramanujan</div>
+        <p>O escriturário pobre que virou matemático em Cambridge.</p>
+      </div>
+      <div class="card">
+        <span class="where">Alemanha · 1777–1855</span>
+        <div class="who">Gauss</div>
+        <p>O filho do pedreiro que virou matemático.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="redes">
+  <div class="wrap">
+    <span class="hand-tag">onde estamos</span>
+    <h2 class="sec-title">Acompanhe o Na Ponta do Lápis</h2>
+    <p class="sec-sub">Inscreva-se no canal do YouTube para não perder a próxima aula.</p>
+    <div class="social">
+      <a href="https://www.youtube.com/@napontadolapis_oficial" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span>
+        <span><b>YouTube</b><small>@napontadolapis_oficial</small></span></a>
+      <a href="https://www.facebook.com/NaPontadoLapisoficial" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.8 14c2.2.2 3.8 1.6 4.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span><b>Facebook</b><small>NaPontadoLapisoficial</small></span></a>
+      <a href="https://www.instagram.com/napontadolapis.matematica" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span><b>Instagram</b><small>@napontadolapis.matematica</small></span></a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><img src="logo.png" alt="" width="40" height="40"><div><b>Na Ponta do Lápis</b><br>Matemática para adultos, de graça. Um projeto voluntário.</div></div>
+    <div>Feito por <a href="https://nilsonbdejesus.com.br" target="_blank" rel="noopener">Nilson Baptista de Jesus</a>, licenciado em Matemática<span id="visitas-wrap" hidden> · <span id="visitas"></span></span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS='nilsondj-sites', KEY='napontadolapis-matematica.com.br';
+  var seen=false; try{seen=sessionStorage.getItem('visita-contada-'+KEY)==='1';}catch(e){}
+  if(!window.fetch) return;
+  var url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/'+NS+'/'+KEY;
+  fetch(url).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||typeof d.value!=='number')return;
+    try{sessionStorage.setItem('visita-contada-'+KEY,'1');}catch(e){}
+    document.getElementById('visitas').textContent=d.value.toLocaleString('pt-BR')+(d.value===1?' visita':' visitas');
+    document.getElementById('visitas-wrap').hidden=false;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
