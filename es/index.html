@@ -125,6 +125,28 @@ ol.lessons .t a{display:block;padding:6px 0}
 .cta-line{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta-line p{margin:0;color:var(--ink-soft)}
 
+/* programação da semana */
+.week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.week>li{padding:20px 12px 22px;text-align:center;border-left:1px solid var(--line)}
+.week>li:first-child{border-left:0}
+.week .day{display:block;font-weight:900;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--margin)}
+.week .slot{display:block;line-height:1.3;font-size:.95rem;font-weight:700;color:var(--ink-soft)}
+.week .slot b{display:block;font-family:"Caveat",cursive;font-size:2.1rem;line-height:1.1;color:var(--blue)}
+.week .special{background:var(--gold-soft)}
+.week .slot+.slot{margin-top:16px;color:var(--ink)}
+.week .slot+.slot b{color:var(--red)}
+.week-note{margin:18px 0 0;color:var(--ink-soft)}
+.week-break{margin:18px 0 0;padding:12px 18px;border-radius:14px;background:#e5f5ea;font-weight:700}
+@media (max-width:900px){
+  .week{grid-template-columns:1fr}
+  .week>li{display:grid;grid-template-columns:5.6em 1fr;gap:0 10px;align-items:center;text-align:left;padding:10px 18px;border-left:0;border-top:1px solid var(--line)}
+  .week>li:first-child{border-top:0}
+  .week .day{border:0;margin:0;padding:0;grid-row:span 2}
+  .week .slot{display:flex;align-items:center;gap:12px}
+  .week .slot b{flex:none;min-width:2.1em;font-size:1.8rem}
+  .week .slot+.slot{margin-top:2px;grid-column:2}
+}
+
 /* histórias */
 .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
 .story .card{position:relative}
@@ -181,7 +203,7 @@ footer img{width:40px;height:40px;border-radius:50%}
   section{padding:56px 0}
   .pencil{width:110px;right:-10px}
 }
-@media (max-width:860px){
+@media (max-width:980px){
   .menu-btn{display:inline-flex}
   nav.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 20px 14px;background:var(--paper);border-bottom:1px solid #e8e1cc;box-shadow:var(--shadow)}
   nav.menu.open{display:flex}
@@ -214,6 +236,7 @@ footer img{width:40px;height:40px;border-radius:50%}
       <span>Menú</span></button>
     <nav class="menu" id="menu" aria-label="Menú">
       <a href="#nossa-historia">Nuestra historia</a>
+      <a href="#programacao">Horarios</a>
       <a href="#aulas">Clases</a>
       <a href="#desafios">Desafíos</a>
       <a href="#historias">Historias</a>
@@ -340,6 +363,31 @@ footer img{width:40px;height:40px;border-radius:50%}
         <h3>Lo que vas a oír</h3>
         <ul><li>“Es normal trabarse aquí.”</li><li>“Con práctica, se vuelve automático.”</li><li>“Vamos a hacerlo juntos, despacio.”</li></ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="programacao">
+  <div class="wrap">
+    <span class="hand-tag">toma nota</span>
+    <h2 class="sec-title">La programación de la semana</h2>
+    <p class="sec-sub">Hay una clase nueva todos los días por la mañana. Y el miércoles por la noche también hay una historia de alguien que aprendió matemáticas con pocos recursos.</p>
+    <ul class="week">
+      <li><span class="day">Lunes</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+      <li><span class="day">Martes</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+      <li class="special"><span class="day">Miércoles</span><span class="slot"><b>7 h</b>Clase nueva</span><span class="slot"><b>20 h</b>Historias de las Matemáticas</span></li>
+      <li><span class="day">Jueves</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+      <li><span class="day">Viernes</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+      <li><span class="day">Sábado</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+      <li><span class="day">Domingo</span><span class="slot"><b>7 h</b>Clase nueva</span></li>
+    </ul>
+    <p class="week-break" id="aviso-virada" hidden>Fin de año: no hay clase el 31 de diciembre ni el 1 de enero. La próxima sale el sábado 2 de enero a las 7 h.</p>
+    <script>if(Date.now()<Date.parse('2027-01-02T07:00:00-03:00'))document.getElementById('aviso-virada').hidden=false;</script>
+    <p class="week-note">Hora de Brasilia (UTC−3). Durante la semana también salen pequeños desafíos, sin hora fija. Los videos están en portugués.</p>
+    <div class="cta-line">
+      <a class="btn primary" href="https://www.youtube.com/@napontadolapis_oficial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+        Seguir en YouTube</a>
     </div>
   </div>
 </section>
